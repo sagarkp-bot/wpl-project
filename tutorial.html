@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutorial</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="./tutorial.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">SkillShare</div>
+
+    <div class="nav">
+        <a href="explore.html" class="active">Explore</a>
+        <a href="upload.html">Upload</a>
+        <a href="profile.html">Profile</a>
+        <a href="index.html">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- VIDEO -->
+<div class="video">
+    <iframe id="player" src="" allowfullscreen></iframe>
+</div>
+
+<!-- INFO -->
+<div class="info">
+    <h1 id="title"></h1>
+    <p id="category"></p>
+</div>
+
+<!-- COMMENTS -->
+<div class="comments">
+    <h2>Comments</h2>
+
+    <input id="input" placeholder="Write a comment">
+    <button onclick="addComment()">Post</button>
+
+    <div id="commentList"></div>
+</div>
+
+</div>
+
+<script>
+
+/* GET VIDEO ID */
+function getId(url){
+    if(!url) return "";
+    if(url.includes("watch?v=")) return url.split("watch?v=")[1];
+    if(url.includes("youtu.be/")) return url.split("youtu.be/")[1];
+    return "";
+}
+
+/* LOAD TUTORIAL */
+let title = localStorage.getItem("tutorial");
+
+let data = JSON.parse(localStorage.getItem("tutorials")) || [];
+
+let tutorial = data.find(t => t.title === title);
+
+/* DEFAULT FALLBACK */
+if(!tutorial){
+    tutorial = {
+        title:"Demo Video",
+        cat:"General",
+        video:"https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    };
+}
+
+/* SET DATA */
+document.getElementById("title").innerText = tutorial.title;
+document.getElementById("category").innerText = tutorial.cat;
+
+document.getElementById("player").src =
+"https://www.youtube.com/embed/" + getId(tutorial.video);
+
+
+/* COMMENTS STORAGE KEY */
+let key = "comments_" + tutorial.title;
+
+/* LOAD COMMENTS */
+function loadComments(){
+    let comments = JSON.parse(localStorage.getItem(key)) || [];
+
+    let html = "";
+
+    comments.forEach(c=>{
+        html += `<div class="comment">${c}</div>`;
+    });
+
+    document.getElementById("commentList").innerHTML = html;
+}
+
+/* ADD COMMENT */
+function addComment(){
+
+    let val = document.getElementById("input").value.trim();
+
+    if(val==="") return;
+
+    let comments = JSON.parse(localStorage.getItem(key)) || [];
+
+    comments.push(val);
+
+    localStorage.setItem(key, JSON.stringify(comments));
+
+    document.getElementById("input").value = "";
+
+    loadComments();
+}
+
+/* INIT */
+loadComments();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="./profile.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">SkillShare</div>
+
+    <div class="nav">
+        <a href="explore.html">Explore</a>
+        <a href="upload.html">Upload</a>
+        <a href="profile.html" class="active">Profile</a>
+        <a href="index.html">Logout</a>
+    </div>
+</div>
+
+<!-- PROFILE INFO -->
+<div class="profile">
+    <h1 id="username">User</h1>
+    <p>Your uploaded tutorials</p>
+</div>
+
+<!-- USER TUTORIALS -->
+<div class="grid" id="list"></div>
+
+<script>
+
+/* USER NAME */
+document.getElementById("username").innerText =
+localStorage.getItem("user") || "User";
+
+/* GET YOUTUBE ID */
+function getId(url){
+    if(!url) return "";
+    if(url.includes("watch?v=")) return url.split("watch?v=")[1];
+    if(url.includes("youtu.be/")) return url.split("youtu.be/")[1];
+    return "";
+}
+
+/* LOAD USER DATA */
+let data = JSON.parse(localStorage.getItem("tutorials")) || [];
+
+let html="";
+
+if(data.length === 0){
+    html = "<p style='padding:60px;'>No tutorials uploaded yet.</p>";
+}else{
+
+data.slice().reverse().forEach(d=>{
+    html += `
+    <div class="card">
+
+        <img src="https://img.youtube.com/vi/${getId(d.video)}/hqdefault.jpg">
+
+        <div class="overlay">
+            <button onclick="openPage('${d.title}')">View</button>
+        </div>
+
+        <h3>${d.title}</h3>
+        <p>${d.cat}</p>
+
+    </div>`;
+});
+}
+
+document.getElementById("list").innerHTML = html;
+
+/* OPEN */
+function openPage(title){
+    localStorage.setItem("tutorial",title);
+    window.location="tutorial.html";
+}
+
+</script>
+
+</body>
+</html>

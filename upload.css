@@ -1,0 +1,82 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter;}
+body{background:#f6f6f6;}
+
+/* NAVBAR */
+.navbar{
+    padding:18px 60px;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #eee;
+}
+
+.logo{
+    font-weight:600;
+    font-size:18px;
+}
+
+.nav a{
+    margin-left:25px;
+    text-decoration:none;
+    color:#555;
+    font-size:14px;
+}
+
+.nav a.active{
+    color:black;
+    font-weight:600;
+    border-bottom:2px solid black;
+    padding-bottom:2px;
+}
+
+/* FORM */
+.container{
+    padding:60px;
+    display:flex;
+    justify-content:center;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    width:400px;
+    border-radius:12px;
+    border:1px solid #eee;
+}
+
+.box h2{
+    margin-bottom:10px;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#111;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#333;
+}
+
+/* PREVIEW */
+.preview{
+    width:100%;
+    height:160px;
+    border-radius:10px;
+    margin-top:10px;
+    object-fit:cover;
+    background:#ddd;
+}
